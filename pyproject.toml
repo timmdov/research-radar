@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "research-radar"
+version = "0.1.0"
+description = "Track emerging and fading AI research topics across arXiv."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.40,<2",
+    "pandas>=2.2,<3",
+    "numpy>=1.26,<3",
+    "httpx>=0.28,<1",
+    "arxiv>=2.1,<3",
+    "requests>=2.32,<3",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+ml = [
+    "sentence-transformers>=3.3,<6",
+    "bertopic>=0.16,<1",
+    "umap-learn>=0.5,<1",
+    "hdbscan>=0.8,<1",
+    "scikit-learn>=1.5,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.9,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/research_radar"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

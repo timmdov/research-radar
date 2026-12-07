@@ -1,0 +1,1 @@
+"""Research trend analysis boundaries."""

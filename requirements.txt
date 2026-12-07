@@ -1,5 +1,13 @@
-# Hugging Face Spaces installs from this file (it does not use uv.lock).
-# Mirrors the core + "ml" dependencies declared in pyproject.toml.
+# Deployment requirements (Streamlit Community Cloud / Hugging Face Spaces).
+# Mirrors the core + "ml" dependencies from pyproject.toml.
+#
+# torch is pinned to the CPU-only wheel from PyTorch's CPU index. The default
+# torch wheel bundles large CUDA libraries that overflow the free-tier install
+# limits (causing "No module named 'sentence_transformers'" when the install is
+# killed). The CPU wheel is small and is all this app needs.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch>=2.2,<3
 streamlit>=1.40,<2
 pandas>=2.2,<3
 numpy>=1.26,<3

@@ -63,3 +63,4 @@ secrets*.json
 .idea/
 .vscode/
 *.log
+uv.lock
